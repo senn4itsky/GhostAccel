@@ -1,0 +1,25 @@
+# Normalise text, preserve binaries
+* text=auto
+
+# Windows sources and scripts need CRLF in the working tree
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+*.au3       text eol=crlf
+*.cpp       text eol=crlf
+*.h         text eol=crlf
+*.rc        text eol=crlf
+*.sln       text eol=crlf
+*.vcxproj   text eol=crlf
+*.filters   text eol=crlf
+*.def       text eol=crlf
+*.txt       text eol=crlf
+
+# Documents
+*.md        text eol=lf
+
+# Binaries — no diff, no line-ending conversion
+*.ico       binary
+*.dll       binary
+*.lib       binary
+*.exe       binary
+*.zip       binary

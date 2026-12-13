@@ -1,0 +1,40 @@
+# Build output
+engine/x64/
+engine/x86/
+engine/Release/
+engine/Debug/
+engine/*/Release/
+engine/*/Debug/
+*.obj
+*.pdb
+*.ilk
+*.tlog
+*.lastbuildstate
+*.idb
+*.ipch
+*.iobj
+*.ipdb
+*.exp
+*.res
+*.recipe
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# AutoIt build output
+gui/*.exe
+gui/*_build_*.exe
+gui/settings.txt
+
+# Runtime state
+settings.txt
+*.log
+
+# OS cruft
+Thumbs.db
+desktop.ini
+.DS_Store

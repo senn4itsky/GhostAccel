@@ -1,0 +1,121 @@
+GhostAccel 2.1 - install and run
+================================
+
+Copyright (C) 2026 dj.  GNU GPL v3 - see LICENSE.
+Mouse acceleration built on the Interception filter driver.
+
+
+WHAT THIS IS
+------------
+GhostAccel sits under Windows' input stack and rewrites mouse movement counts
+before the OS sees them.  Every game reads those counts, so acceleration works
+even in games that use raw input and ignore Windows pointer settings.
+
+You get a curve: slow movement stays at your base sensitivity, fast movement
+gets amplified up to a cap.
+
+
+BEFORE YOU START
+----------------
+- Windows 10 or 11, 64-bit unless you have a 32-bit install.
+- You must be able to install a driver (admin rights).
+- One reboot is required.  Do not skip it.
+- The Visual C++ 2015-2022 Redistributable (x64) is needed.  Most machines
+  already have it: https://aka.ms/vs/17/releases/vc-redist.x64.exe
+  32-bit systems need the x86 build instead.
+
+
+STEP 1 - INSTALL THE DRIVER
+---------------------------
+1. Open the folder "1. driver".
+2. Right-click "driver_install.bat" and choose "Run as administrator".
+3. Accept the UAC prompt.  A console opens and the installer runs.
+4. REBOOT NOW.  Nothing works before the reboot.
+
+
+STEP 2 - RUN THE GUI
+--------------------
+1. Open "2. application (64 bit)" (use "3. application (32 bit)" only if your
+   Windows is 32-bit).
+2. Double-click "START GhostAccel (as admin).bat".
+   Admin is required: the engine opens the driver device, and Windows refuses
+   that to a non-elevated process.
+3. The control panel opens with a graph.  If you instead get a box saying the
+   engine exited immediately, the driver is not bound - reboot again, and make
+   sure step 1 finished without errors.
+
+
+STEP 3 - SET YOUR CURVE
+-----------------------
+Start flat, then add accel:
+
+  1. Set Acceleration = 0 and SensitivityCap = 0.
+  2. Tune Sensitivity until slow tracking feels right.  Write that number down.
+  3. Set SensitivityCap to about twice that Sensitivity.
+  4. Set Acceleration = 0.02.  Flick the mouse across the pad.  Too tame?
+     Try 0.04, then 0.06.  Stop when a full-pad flick overshoots by roughly
+     one target width.
+  5. Leave AngleSnapping at 0.  A non-zero value locks movement to fixed angles
+     and feels like the mouse is catching on rails.
+  6. "Preview Changes" redraws without saving, "Save Changes" applies.
+     Saving restarts the engine; the new curve is live in about a second.
+
+The graph: horizontal axis is movement per update, vertical axis is effective
+sensitivity.  Flat line = no acceleration.  A knee = acceleration starting.
+The flat top at the right = you hit the cap.
+
+
+STEP 4 - SAVE A PROFILE (OPTIONAL)
+----------------------------------
+"Save As" writes a .profile into Documents\GhostAccel.  A .profile is just the
+14 numbers, so you can mail one to someone.
+
+To load a profile automatically when a game starts:
+  1. Save the profile.
+  2. In the main window, tick "Auto-Profile Switching".
+  3. The profile manager opens: click "Add New Entry", pick your .profile, and
+     type the game's exe name, for example cs2.exe.
+  4. Close the manager and answer "Yes" to save.  The checkbox stays ticked.
+  5. While that exe runs, that profile is loaded.  With no listed game running,
+     default.profile is used.
+
+A .profile sitting in Documents is NOT registered.  Only entries in that
+trigger list count.  The message "No profile is registered..." means exactly
+that, not that the file is missing.
+
+
+TURNING IT OFF
+--------------
+Two independent switches:
+
+- "Driver Enabled" checkbox in the GUI, then Save Changes: stops the engine.
+  Windows goes back to unmodified mouse input.  The driver stays installed.
+- The X button closes the GUI and the engine together.  Nothing stays resident.
+
+To remove the driver completely: run "1. driver\driver_uninstall.bat" as admin,
+then reboot.
+
+
+UNINSTALL
+---------
+1. "1. driver\driver_uninstall.bat" as admin.
+2. Delete this folder.
+3. Delete Documents\GhostAccel (your settings and profiles).
+4. Reboot.
+
+
+KNOWN LIMITS
+------------
+- Anti-cheat: this is a filter driver in the mouse class stack, not an
+  injector.  It does not touch game memory or inject DLLs.  It is still a
+  third-party driver touching input, and some anti-cheat systems flag exactly
+  that.  Test on an account you can afford to lose.
+- Do not run a second input-filtering tool at the same time (another
+  Interception app, a custom accel driver, mouse vendor software with its own
+  filter).  Two filters on the same stack produce halved or inverted movement.
+- FancyOutput (settings.txt) prints live numbers to a console.  It can add
+  latency and should stay 0.
+- The GUI rewrites settings.txt in the application folder on every Save; hand
+  edits to that file are overwritten.
+
+- dj
