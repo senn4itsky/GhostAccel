@@ -35,7 +35,7 @@ Slow aiming stays consistent. Fast flicks scale up. The ceiling keeps a whip acr
 
 ## Install
 
-Download `GhostAccel-2.1.zip` from [Releases](../../releases), unblock it, and extract.
+Download `GhostAccel-2.1.zip` from [Releases](https://github.com/senn4itsky/GhostAccel/releases/latest), unblock it, and extract.
 
 1. **Install the driver** — `1. driver\driver_install.bat`, right-click, *Run as administrator*. Accept UAC.
 2. **Reboot.** The filter only binds at boot. Nothing works before this.
